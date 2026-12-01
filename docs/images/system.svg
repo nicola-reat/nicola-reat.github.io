@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1170 350" font-family="Roboto, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bus" x1="0" x2="1">
+      <stop offset="0" stop-color="#2f7bff"/>
+      <stop offset="1" stop-color="#e8266e"/>
+    </linearGradient>
+    <marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#ff5a92"/>
+    </marker>
+  </defs>
+
+  <!-- the bus -->
+  <rect x="40" y="168" width="1090" height="10" rx="5" fill="url(#bus)"/>
+  <text x="40" y="200" fill="#737b8a" font-size="13">CAN bus · 500 kbit/s</text>
+
+  <g font-size="15" fill="#e3e6ec" text-anchor="middle">
+    <!-- BusWrench -->
+    <line x1="130" y1="122" x2="130" y2="168" stroke="#4a5060" stroke-width="3"/>
+    <rect x="50" y="30" width="160" height="92" rx="10" fill="#1b2438" stroke="#2f7bff"/>
+    <text x="130" y="68" font-weight="700" font-size="18">BusWrench</text>
+    <text x="130" y="87" font-size="12" fill="#a9b0bd">Windows app</text>
+    <text x="130" y="108" font-size="12.5" fill="#a9b0bd">PC + USB-CAN adapter</text>
+
+    <!-- gauge, fuel -->
+    <line x1="350" y1="122" x2="350" y2="168" stroke="#4a5060" stroke-width="3"/>
+    <rect x="275" y="30" width="150" height="92" rx="10" fill="#1b2438" stroke="#2bb6e8"/>
+    <circle cx="315" cy="62" r="18" fill="none" stroke="#2a2f3a" stroke-width="6"/>
+    <path d="M315 44 A18 18 0 1 1 300 72" fill="none" stroke="#22c55e" stroke-width="6"/>
+    <text x="380" y="60" font-weight="600">GAUGE</text>
+    <text x="380" y="78" font-size="12" fill="#a9b0bd">0x45</text>
+    <text x="350" y="108" font-size="12.5" fill="#a9b0bd">fuel · 0-5 V sender</text>
+
+    <!-- gauge, coolant -->
+    <line x1="560" y1="122" x2="560" y2="168" stroke="#4a5060" stroke-width="3"/>
+    <rect x="485" y="30" width="150" height="92" rx="10" fill="#1b2438" stroke="#2bb6e8"/>
+    <circle cx="525" cy="62" r="18" fill="none" stroke="#2a2f3a" stroke-width="6"/>
+    <path d="M525 44 A18 18 0 0 1 543 62" fill="none" stroke="#f5a524" stroke-width="6"/>
+    <text x="590" y="60" font-weight="600">GAUGE</text>
+    <text x="590" y="78" font-size="12" fill="#a9b0bd">0x46</text>
+    <text x="560" y="108" font-size="12.5" fill="#a9b0bd">coolant · from the ECU</text>
+
+    <!-- PDM -->
+    <line x1="790" y1="122" x2="790" y2="168" stroke="#4a5060" stroke-width="3"/>
+    <rect x="700" y="30" width="180" height="92" rx="10" fill="#22161d" stroke="#e8266e"/>
+    <text x="790" y="66" font-weight="700" font-size="18">CAN_PDM</text>
+    <text x="790" y="86" font-size="12" fill="#a9b0bd">STM32F446</text>
+    <text x="790" y="108" font-size="12.5" fill="#a9b0bd">fans · pumps · lights</text>
+
+    <!-- ECU -->
+    <line x1="1020" y1="122" x2="1020" y2="168" stroke="#4a5060" stroke-width="3" stroke-dasharray="6 5"/>
+    <rect x="940" y="30" width="160" height="92" rx="10" fill="#1d1f25" stroke="#4a5060" stroke-dasharray="6 5"/>
+    <text x="1020" y="66" font-weight="600" font-size="17">ECU</text>
+    <text x="1020" y="86" font-size="12" fill="#a9b0bd">MegaSquirt · 29-bit</text>
+    <text x="1020" y="108" font-size="12.5" fill="#a9b0bd">third-party device</text>
+
+    <!-- keypad -->
+    <line x1="790" y1="178" x2="790" y2="222" stroke="#4a5060" stroke-width="3"/>
+    <rect x="715" y="222" width="150" height="56" rx="10" fill="#1d1f25" stroke="#4a5060"/>
+    <text x="790" y="248" font-weight="600">Keypad</text>
+    <text x="790" y="266" font-size="12" fill="#a9b0bd">Blink Marine</text>
+  </g>
+
+  <!-- the gauge reads the ECU frame -->
+  <path d="M1020 186 C 1020 340, 560 345, 560 192" fill="none" stroke="#ff5a92" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#ar)"/>
+  <text x="1125" y="338" text-anchor="end" font-size="12.5" fill="#ff5a92">coolant temperature read straight from the ECU frame</text>
+</svg>

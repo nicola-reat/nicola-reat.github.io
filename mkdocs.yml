@@ -1,0 +1,90 @@
+# Site of NR Developments, built with MkDocs and the Material theme.
+# Local preview:  pip install mkdocs-material   then   mkdocs serve
+# Online: every push to main is built and published by .github/workflows/publish.yml
+
+site_name: NR Developments
+site_url: https://nicola-reat.github.io/
+site_description: Open-source CAN electronics for a BMW E36 race car
+site_author: Nicola Reat
+copyright: © 2026 NR Developments · Hobby projects for track and off-road use only, see the <a href="/getting-started/#disclaimer">disclaimer</a>
+
+theme:
+  name: material
+  logo: images/nr-logo.svg
+  favicon: images/nr-logo.svg
+  palette:
+    scheme: slate            # dark theme; colors are set in stylesheets/extra.css
+    primary: custom
+    accent: custom
+  font:
+    text: Roboto
+    code: Roboto Mono
+  features:
+    - navigation.tabs        # projects as tabs on top
+    - navigation.sections    # groups in the sidebar
+    - navigation.indexes     # a section can have its own index.md
+    - navigation.top         # "back to top" button
+    - navigation.footer      # previous / next links
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+extra_css:
+  - stylesheets/extra.css
+
+extra:
+  generator: true
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/nicola-reat
+      name: GitHub
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+nav:
+  - Home: index.md
+  - Getting Started:
+      - getting-started/index.md
+      - USB-CAN adapters: getting-started/adapters.md
+  - CAN_GAUGE:
+      - can-gauge/index.md
+      - Hardware: can-gauge/hardware.md
+      - Value:
+          - 0-5 V sensor: can-gauge/sensor.md
+          - Resistive fuel sender: can-gauge/fuel-sender.md
+          - Value from the CAN bus: can-gauge/can-input.md
+      - Display:
+          - Ring, texts and icons: can-gauge/display.md
+          - Alarms: can-gauge/alarms.md
+      - Firmware:
+          - Build and first flash: can-gauge/build.md
+          - Update over CAN: can-gauge/update.md
+          - Icons and start-up logo: can-gauge/icons.md
+          - Changelog: can-gauge/changelog.md
+  - CAN_PDM:
+      - can-pdm/index.md
+  - BusWrench:
+      - buswrench/index.md
+      - Install: buswrench/install.md
+      - Devices and update: buswrench/usage.md
+      - Configuration: buswrench/configuration.md
+      - Settings: buswrench/settings.md
+      - Build from source: buswrench/build.md
+  - Protocol:
+      - protocol/index.md
+      - Commands and replies: protocol/commands.md
+      - Sensor frame: protocol/sensor-frame.md
+      - Parameters: protocol/parameters.md
+  - The Team: team.md
