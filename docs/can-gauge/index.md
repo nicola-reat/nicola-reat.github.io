@@ -10,9 +10,10 @@ A small board with a 1.85" round display that shows one value of the car and
 puts it on the CAN bus. The value comes from a 0-5 V sensor wired to the board,
 or from a signal that another device already sends on the bus.
 
-It was built for the fuel tank of the E36: the tank sits in the boot behind a
-foam baffle, so the gauge is fixed **on the inside of a window** and read from
-outside. Several gauges can live on the same bus (fuel, oil pressure, ...):
+It was built for the fuel tank of the E36. The tank sits in the boot, and the
+anti-slosh foam inside it made it hard to see how much fuel was left every
+time. Now the gauge is fixed **on the inside of a window** and the level is
+read from outside at a glance. Several gauges can live on the same bus (fuel, oil pressure, ...):
 every board has its own node ID, name, unit and icon.
 
 <div class="grid" markdown>

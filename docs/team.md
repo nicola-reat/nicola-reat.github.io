@@ -22,8 +22,9 @@ A small team running a BMW E36 race car.
     done!"*
 
 Every project on this site was built because the car needed it: a fuel tank
-in the boot behind a foam baffle, a fuse box that had to become smarter,
-settings that had to change in the pits without a laptop full of tools
+in the boot where the foam inside made it hard to check the level, a fuse box
+that had to become smarter, settings that had to change in the pits without a
+laptop full of tools.
 </div>
 </div>
 

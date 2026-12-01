@@ -8,7 +8,7 @@ hide:
 <div markdown>
 <span class="nr-kick">OPEN-SOURCE RACE CAR ELECTRONICS</span>
 
-<h1>CAN boards for a <em>BMW E36</em> race car, designed and built in Friuli.</h1>
+<h1>CAN boards for a <em>BMW E36</em> race car, designed and built in Friuli</h1>
 
 Gauges, power distribution and a desktop tool that ties them together. Every
 board talks on the same CAN bus, is configured from a PC and gets new firmware
@@ -94,9 +94,10 @@ didn't necessarily choose it, but somehow it's your problem now.
 Because some things in life aren't optional. They're just **SANTE SCUGNE!**
 
 A small team running a BMW E36 race car. Nothing on this site was built for
-fun: it was built because it had to be done. A fuel tank in the boot behind a
-foam baffle, a fuse box that had to become smarter, settings that had to change
-in the pits without a laptop full of tools.
+fun: it was built because it had to be done. A fuel tank in the boot where the
+foam inside made it hard to check the level, a fuse box that had to become
+smarter, settings that had to change in the pits without a laptop full of
+tools.
 
 [Meet the team :material-arrow-right:](team.md)
 </div>
