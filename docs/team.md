@@ -17,16 +17,13 @@ A small team running a BMW E36 race car.
     not. No excuses, no escape, no negotiations. You didn't necessarily choose
     it, but somehow it's your problem now.
 
-    Because some things in life aren't optional: they're just
-    **sante scugne**. A true Friulian way of saying: *"Well, it has to be
+    Because some things in life aren't optional. They're just
+    **SANTE SCUGNE!** A true Friulian way of saying: *"Well, it has to be
     done!"*
 
-Every project on this site started as a sante scugne: a problem on the car
-that simply had to be solved. A fuel tank in the boot behind a foam baffle, a
-fuse box that needed to become smarter, settings that had to change in the pits
-without a laptop full of tools.
-
-The boards are signed **NR Developments**; the car carries the team logo.
+Every project on this site was built because the car needed it: a fuel tank
+in the boot behind a foam baffle, a fuse box that had to become smarter,
+settings that had to change in the pits without a laptop full of tools
 </div>
 </div>
 

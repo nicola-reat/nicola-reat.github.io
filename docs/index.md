@@ -88,15 +88,15 @@ configures every setting, with live values and previews.
 
 ### Sante Scugne Racing Team
 
-*Sante scugne* is Friulian for a sacred duty: something you have to do,
-whether you like it or not. No excuses, no escape, no negotiations.
+*Sante scugne* is Friulian for a sacred duty. Something you absolutely have to
+do, whether you like it or not. No excuses, no escape, no negotiations. You
+didn't necessarily choose it, but somehow it's your problem now.
+Because some things in life aren't optional. They're just **SANTE SCUGNE!**
 
-A small team running a BMW E36 race car, and every project on this site started
-as a sante scugne: a fuel tank in the boot behind a foam baffle, a fuse box
-that needed to become smarter, settings that had to change in the pits without
-a laptop full of tools.
-
-The boards are signed **NR Developments**; the car carries the team logo.
+A small team running a BMW E36 race car. Nothing on this site was built for
+fun: it was built because it had to be done. A fuel tank in the boot behind a
+foam baffle, a fuse box that had to become smarter, settings that had to change
+in the pits without a laptop full of tools.
 
 [Meet the team :material-arrow-right:](team.md)
 </div>

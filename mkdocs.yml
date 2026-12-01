@@ -10,8 +10,8 @@ copyright: © 2026 NR Developments · Hobby projects for track and off-road use 
 
 theme:
   name: material
-  logo: images/nr-logo.svg
-  favicon: images/nr-logo.svg
+  logo: images/favicon.png
+  favicon: images/favicon.png
   palette:
     scheme: slate            # dark theme; colors are set in stylesheets/extra.css
     primary: custom
