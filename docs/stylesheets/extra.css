@@ -115,3 +115,20 @@
   .nr-hero-img { display: none; }
   .nr-cards { grid-template-columns: 1fr; }
 }
+
+/* Buttons: the primary color of the theme is almost black, so they get their own colors */
+.md-typeset .md-button {
+  color: #e3e6ec;
+  border-color: #4a5060;
+}
+.md-typeset .md-button--primary {
+  background-color: #e8266e;
+  border-color: #e8266e;
+  color: #fff;
+}
+.md-typeset .md-button:hover,
+.md-typeset .md-button:focus {
+  background-color: #ff5a92;
+  border-color: #ff5a92;
+  color: #fff;
+}
