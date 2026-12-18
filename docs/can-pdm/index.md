@@ -1,40 +1,90 @@
 # CAN_PDM
 
-![status](https://img.shields.io/badge/status-v1%20on%20the%20car-F5A524)
+![firmware](https://img.shields.io/badge/firmware-1.1.0-22C55E)
 ![MCU](https://img.shields.io/badge/MCU-STM32F446-E8266E)
+![status](https://img.shields.io/badge/status-v1%20tested%20on%20the%20car-F5A524)
 
 ## What is it?
 
-A power distribution module: it replaces fuses and relays with protected
-electronic outputs, switched over CAN and from a keypad. Two identical boards
-run on the car, one at the front and one at the rear; each one gets its own
-identity in the firmware.
+A power distribution module: it replaces fuses, relays and dashboard switches
+with nine protected electronic outputs, switched from a Blink Marine CAN
+keypad. Every output measures its own current, so the board always knows what
+each load is doing and reports it on the bus.
+
+Two identical boards run on the car, one at the front and one at the rear.
+`PDM_ID` gives each one its own identity (CAN address, IDs of the frames,
+key-to-output map), so both live on the same bus.
+
+<div class="grid" markdown>
+![PCB top](../images/can-pdm/pcb_top.png){ width="330" }
+![PCB bottom](../images/can-pdm/pcb_bottom.png){ width="330" }
+</div>
+
+!!! info "New in 1.1.0"
+    A **CAN bootloader**: the firmware is now updated from
+    [BusWrench](../buswrench/index.md) over the bus, with a backup copy of the
+    previous firmware and rollback. No more BOOT0 button and USB cable. See
+    [Update over CAN](update.md).
 
 ## Features
 
-- **9 outputs** with Infineon PROFET smart switches: 3 high current
+- [9 outputs](outputs.md) on Infineon PROFET+2 smart switches: 3 high current
   (BTS7002), 2 medium (BTS7004), 4 low (BTS7008, dual channel)
-- **Protections**: overcurrent, inrush, short circuit, temperature,
-  undervoltage. A fault switches the output off; sending the command again
-  resets it.
-- **Blink Marine keypad** over CAN: every button drives an output, the keypad
-  LEDs show the state
-- **One bicolor LED per output** on the board: green when the output is on and
-  OK, red when there is a problem, with a different number of blinks for each
-  fault
-- **Status on the bus** every 100 ms: state, currents, voltages, temperatures
-  and faults of every output
-- Drives fuel pumps, fans, heating, cabin fans and lights
+- **Current on every output**, plus battery voltage and board temperature
+- [Per-channel protection](protection.md): overcurrent with a separate inrush
+  limit, short circuit, open load
+- [Load shedding](protection.md#load-shedding): outputs switched off by
+  priority on over-temperature or under-voltage, back on by themselves
+- [Blink Marine keypad](keypad.md): toggle outputs, reset faults, coloured LED
+  feedback on every key
+- **One bicolour LED per output** on the board, with blink codes for the faults
+- [Telemetry on CAN](can.md) every 100 ms, DBC files for SavvyCAN
+- [Firmware update over CAN](update.md) with BusWrench, backup and rollback
+- **Watchdog** on every critical task
+
+## How it works
+
+```mermaid
+flowchart LR
+    BAT["12 V battery"] --> PDM1["PDM_1<br/>front"]
+    BAT --> PDM2["PDM_2<br/>rear"]
+    KP["Blink Marine keypad"] --- CAN(["CAN bus"])
+    CAN --- PDM1
+    CAN --- PDM2
+    CAN --- PC["BusWrench / SavvyCAN / logger"]
+    PDM1 --> L1["Radiator fan, heater fan, wiper<br/>high and low beams, position lights"]
+    PDM2 --> L2["Fuel pumps, cabin fans<br/>rear lights, hazard, brake lights"]
+```
+
+A key press goes out on the bus and reaches both PDMs. Each board checks its
+own key-to-output map, switches the output if the key belongs to it, and
+answers by updating the key LED on the keypad and the output LED on the board.
 
 ## Status
 
-Version 1 is tested on the race car with two modules. Next steps:
+Version 1 is tested on the race car with two boards. The CAN bootloader works
+on the bench (update and rollback from BusWrench). Next steps:
 
-- [ ] Parameters saved in the on-board FRAM instead of the firmware
-- [ ] Configuration from [BusWrench](../buswrench/index.md)
-- [ ] Firmware update over CAN (bootloader)
+- [x] V1 hardware on the car, front and rear
+- [x] Protection, load shedding, keypad, CAN telemetry
+- [x] Watchdog and CAN bootloader, update and rollback from BusWrench
+- [ ] One firmware for both boards: node and parameters stored in the FRAM
+- [ ] Configuration from [BusWrench](../buswrench/index.md): outputs, limits,
+      keypad (its own page), CAN speed
+- [ ] Configurable outputs, with blinking done by the firmware (hazard lights)
+- [ ] Digital and analog inputs (0-5 V sensors)
 
 ## Source
 
-Schematic, PCB, thermal simulations, enclosure, DBC and firmware:
+Schematic, PCB, thermal simulations, enclosure, DBC, firmware and bootloader:
 [github.com/nicola-reat/CAN_PDM](https://github.com/nicola-reat/CAN_PDM).
+
+| Folder | Content |
+|--------|---------|
+| [`3D/`](https://github.com/nicola-reat/CAN_PDM/tree/main/3D) | Case, cover and bus bar |
+| [`Docs/`](https://github.com/nicola-reat/CAN_PDM/tree/main/Docs) | What every output drives on the car |
+| [`FW/Can_PDM/`](https://github.com/nicola-reat/CAN_PDM/tree/main/FW/Can_PDM) | PDM firmware, STM32CubeIDE |
+| [`FW/Bootloader/`](https://github.com/nicola-reat/CAN_PDM/tree/main/FW/Bootloader) | CAN bootloader, STM32CubeIDE |
+| [`FW/Dbc_Database/`](https://github.com/nicola-reat/CAN_PDM/tree/main/FW/Dbc_Database) | DBC files, one per board |
+| [`FW/Doc/CAN/`](https://github.com/nicola-reat/CAN_PDM/tree/main/FW/Doc/CAN) | CAN message reference |
+| [`PCB/`](https://github.com/nicola-reat/CAN_PDM/tree/main/PCB) | Altium project, production outputs, STEP, thermal analysis |

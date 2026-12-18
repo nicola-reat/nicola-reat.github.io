@@ -67,10 +67,9 @@ you change every setting without recompiling.
 | Board | Update over CAN | Details and actions | Configuration |
 |-------|-----------------|---------------------|---------------|
 | [CAN_GAUGE](../can-gauge/index.md) | working | working | working |
-| [CAN_PDM](../can-pdm/index.md) | planned (bootloader) | planned | planned |
+| [CAN_PDM](../can-pdm/index.md) | working (bench) | working | in progress |
 
 ## Planned
 
-- Firmware update of STM32 boards through a small CAN bootloader.
 - Configuration of the CAN_PDM.
 - Support for cheap slcan USB-CAN adapters (CANable and clones).

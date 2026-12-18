@@ -1,0 +1,86 @@
+# Build and first flash
+
+**Requirements**
+
+- [STM32CubeIDE](https://www.st.com/en/development-tools/stm32cubeide.html)
+- An ST-Link on the SWD connector, only for the first flash of a new board
+
+The repository holds two STM32CubeIDE projects:
+
+| Project | Folder | Flash | Written |
+|---------|--------|-------|---------|
+| Bootloader | `FW/Bootloader/Can_PDM_Bootloader` | `0x08000000`, 64 KB | once, with the ST-Link |
+| PDM firmware | `FW/Can_PDM` | `0x08020000`, 128 KB | ST-Link the first time, then over CAN |
+
+## New board
+
+1. Open both projects in STM32CubeIDE (**File › Import › Existing Projects
+   into Workspace**).
+2. Build **Can_PDM_Bootloader** and flash it with the ST-Link.
+3. In `FW/Can_PDM/PDM_Drivers/pdm_config.h` choose the board:
+   ```c
+   #define PDM_ID PDM_1   // or PDM_2
+   ```
+4. Build **Can_PDM** and flash it with the ST-Link (Run or Debug).
+
+The bootloader starts the firmware at once, also without a reset. From now on
+the firmware is updated over CAN with BusWrench: see
+[Update over CAN](update.md).
+
+!!! warning "One PDM_ID per board"
+    Each board must run a firmware built with its own `PDM_ID`. Two boards
+    with the same ID on one bus clash. The bootloader refuses a file built for
+    the other PDM.
+
+## Release
+
+Before a release, change the version in `PDM_Drivers/app_desc.h`:
+
+```c
+#define FW_VERSION_MAJOR    1
+#define FW_VERSION_MINOR    1
+#define FW_VERSION_PATCH    0
+```
+
+- **major**: big changes (new protocol, new board)
+- **minor**: new functions
+- **patch**: fixes only
+
+The build also writes `Debug/Can_PDM.bin`: this is the file to send with
+BusWrench. The firmware is linked for `0x08020000` and carries an identity card
+(version, node, build date) at `0x08020200`, read by the bootloader and by
+BusWrench.
+
+## Firmware structure
+
+STM32 HAL + FreeRTOS. The application code is in
+[`FW/Can_PDM/PDM_Drivers/`](https://github.com/nicola-reat/CAN_PDM/tree/main/FW/Can_PDM/PDM_Drivers).
+
+```mermaid
+flowchart TB
+    subgraph RTOS["FreeRTOS tasks"]
+      ACQ["Acquisition · 10 ms<br/>ADC, temperature, currents, faults"]
+      PWR["Power manager · 100 ms<br/>load shedding, output states"]
+      TEL["Telemetry · 100 ms<br/>CAN frames, keypad LEDs, BusWrench"]
+      LED["Output LEDs · 50 ms<br/>blink codes"]
+      CLED["CAN LEDs · 25 ms<br/>TX / RX, identify"]
+    end
+    ISR["CAN RX interrupt"] --> PWR
+    ISR --> TEL
+    ACQ --> PWR
+```
+
+| File | Role |
+|------|------|
+| `pdm_config.c/.h` | Board identity (`PDM_ID`), thresholds, limits of every output |
+| `profet.c/.h` | Output switching, current measurement, faults |
+| `can_manager.c/.h` | CAN filters, receive, telemetry frames |
+| `can_node.c/.h` | BusWrench protocol: scan, heartbeat, details, reboot, identify, update, rollback |
+| `keypad_manager.c/.h` | Key-to-output map, keypad LEDs and brightness |
+| `watchdog.c/.h` | Independent watchdog, refreshed only if every task is alive |
+| `app_desc.c/.h` | Firmware version and identity card |
+| `boot_layout.h` | Flash map and shared RAM, common to bootloader and firmware |
+| `can_update_proto.h` | IDs and codes of the BusWrench protocol (same file as CAN_GAUGE) |
+| `io_expander.c`, `pcal6524.c` | Status LEDs on the board |
+| `mcp9808.c` | Board temperature |
+| `adc_manager.c` | ADC with DMA, battery voltage |

@@ -49,7 +49,15 @@ markdown_extensions:
   - toc:
       permalink: false
   - pymdownx.details
-  - pymdownx.superfences
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.tabbed:
+      alternate_style: true
   - pymdownx.emoji:
       emoji_index: !!python/name:material.extensions.emoji.twemoji
       emoji_generator: !!python/name:material.extensions.emoji.to_svg
@@ -76,6 +84,15 @@ nav:
           - Changelog: can-gauge/changelog.md
   - CAN_PDM:
       - can-pdm/index.md
+      - Hardware: can-pdm/hardware.md
+      - Outputs: can-pdm/outputs.md
+      - Protection: can-pdm/protection.md
+      - Keypad and LEDs: can-pdm/keypad.md
+      - CAN messages: can-pdm/can.md
+      - Firmware:
+          - Build and first flash: can-pdm/build.md
+          - Update over CAN: can-pdm/update.md
+          - Changelog: can-pdm/changelog.md
   - BusWrench:
       - buswrench/index.md
       - Install: buswrench/install.md
