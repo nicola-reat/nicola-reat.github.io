@@ -1,12 +1,27 @@
-# Builds the site with MkDocs and publishes it on GitHub Pages at every push to main.
+# Builds the site with MkDocs and publishes it on GitHub Pages.
 # One-time setup on GitHub: Settings > Pages > Source: "GitHub Actions".
+#
+# The pages of each project live in the project repository (folder Docs/site)
+# and are downloaded here before the build. If a project has no such folder
+# yet, the copy in this repository (docs/<project>/) is used.
+#
+# The site is rebuilt:
+#   - at every push to main of this repository
+#   - once a day, to pick up the changes of the projects
+#   - with the "Run workflow" button in the Actions tab
+#   - when a project sends a "docs-updated" event (optional, needs a token
+#     in the project repository)
 
 name: Publish site
 
 on:
   push:
     branches: [main]
-  workflow_dispatch:          # "Run workflow" button in the Actions tab
+  schedule:
+    - cron: "17 4 * * *"      # every day at 04:17 UTC
+  workflow_dispatch:
+  repository_dispatch:
+    types: [docs-updated]
 
 permissions:
   contents: read
@@ -22,6 +37,32 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+
+      - name: Get the pages of the projects
+        run: |
+          # project repository, folder in the project, folder of the site
+          get_pages() {
+            repo="$1"; src="$2"; dst="$3"
+            rm -rf /tmp/project
+            # only the pages folder is downloaded, not the PCB and firmware files
+            if ! git clone --quiet --depth 1 --filter=blob:none --sparse "https://github.com/nicola-reat/$repo" /tmp/project \
+               || ! git -C /tmp/project sparse-checkout set "$src"; then
+              echo "::warning::$repo: repository not reachable, site copy kept"
+              return 0
+            fi
+            if [ -d "/tmp/project/$src" ]; then
+              rm -rf "docs/$dst"
+              cp -r "/tmp/project/$src" "docs/$dst"
+              rm -f "docs/$dst/README.md"
+              echo "$repo: pages taken from $src ($(git -C /tmp/project log -1 --format=%h))"
+            else
+              echo "$repo: no $src yet, site copy kept"
+            fi
+          }
+          get_pages CAN_PDM   Docs/site can-pdm
+          get_pages CAN_GAUGE Docs/site can-gauge
+          get_pages BusWrench Docs/site buswrench
+
       - uses: actions/setup-python@v6
         with:
           python-version: "3.x"

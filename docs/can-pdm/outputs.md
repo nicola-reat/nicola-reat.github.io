@@ -11,11 +11,15 @@ limits and a **priority**, used by the [load shedding](protection.md#load-sheddi
 | L1, L2 | BTS7008-2EPZ | 7.5 A | 25 A (2.5 s) | 25 A | < 0.5 A | Low |
 | L3, L4 | BTS7008-2EPZ | 7.5 A | 15 A (2.5 s) | 15 A | < 0.5 A | Low |
 
-!!! warning "Limits still to be tuned"
-    These are the values in the firmware today: deliberately wide, to be
-    tuned for each load. The 81 A inrush on H1 was only a test value; about
-    45 A is realistic. They will be set from BusWrench once they are stored in
-    the FRAM.
+!!! tip "Factory values"
+    These are the factory values (PDM_1). Every one of them, plus the name,
+    the priority and the key of each output, is changed from the
+    [configuration page of BusWrench](configuration.md) and saved in the FRAM.
+    The 81 A inrush on H1 was a test value: about 45 A is realistic.
+
+The board refuses values that do not fit together: open load below the
+continuous limit, continuous limit not above the inrush and short-circuit
+limits.
 
 **Inrush**: for the first part after switch-on (the time in brackets) the
 inrush limit is used instead of the continuous one, so motors, pumps and lamps
@@ -54,8 +58,16 @@ The source file is
 Key 1 is the same on both boards: one press turns on the front position lights
 and the rear lights together.
 
+## Switching from BusWrench
+
+On the *Outputs* tab of the configuration page the ON / OFF state of every
+output is a button: a click switches the output exactly as a key press (the
+key LED follows, an output in fault is reset). The command is not saved, and
+protection and load shedding keep priority over it. Useful to check the
+wiring without the keypad.
+
 ## Planned
 
-- Every output configurable from BusWrench: limits, priority, key.
+- Automatic retry after a fault, momentary keys, power-on state.
 - Blinking done by the firmware (today the hazard lights blink by themselves,
   the output is only on or off).

@@ -62,6 +62,7 @@ protected, smart outputs controlled over CAN and from a keypad.
 - 9 outputs: 3 high, 2 medium, 4 low current
 - Overcurrent, temperature, short circuit
 - Blink Marine keypad, one LED per output
+- One firmware, every setting from BusWrench
 
 <div class="nr-links"><a href="can-pdm/">Docs</a><a href="https://github.com/nicola-reat/CAN_PDM">GitHub</a></div>
 </div>

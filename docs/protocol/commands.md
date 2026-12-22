@@ -68,6 +68,11 @@ be started again with the rollback action.
 `PART_A` + `PART_B` pair for each of the two partitions. The Details page asks
 for them every 2 seconds while it is open (never during an update).
 
+A CAN_PDM adds one more frame, `DETAIL_FRAM` (`0xA6`): state of the two
+parameter copies in its FRAM (`0` empty, `1` valid, `2` damaged), the copy in
+use (`0` A, `1` B, `0xFF` none) and the save counter of each copy (16 bits
+each, LSB first).
+
 
 ## Adding your own board
 

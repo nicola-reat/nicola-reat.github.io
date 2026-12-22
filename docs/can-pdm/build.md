@@ -17,20 +17,20 @@ The repository holds two STM32CubeIDE projects:
 1. Open both projects in STM32CubeIDE (**File › Import › Existing Projects
    into Workspace**).
 2. Build **Can_PDM_Bootloader** and flash it with the ST-Link.
-3. In `FW/Can_PDM/PDM_Drivers/pdm_config.h` choose the board:
-   ```c
-   #define PDM_ID PDM_1   // or PDM_2
-   ```
-4. Build **Can_PDM** and flash it with the ST-Link (Run or Debug).
+3. Build **Can_PDM** and flash it with the ST-Link (Run or Debug). The same
+   firmware goes on both boards.
+4. With the new board **alone on the bus**, scan with BusWrench: it answers as
+   node `0x30` with the factory values. On the
+   [configuration page](configuration.md) set its node, telemetry ID and
+   outputs, then save.
 
 The bootloader starts the firmware at once, also without a reset. From now on
 the firmware is updated over CAN with BusWrench: see
 [Update over CAN](update.md).
 
-!!! warning "One PDM_ID per board"
-    Each board must run a firmware built with its own `PDM_ID`. Two boards
-    with the same ID on one bus clash. The bootloader refuses a file built for
-    the other PDM.
+!!! warning "One node per board"
+    Two boards with the same node on one bus clash. Give each PDM its own node
+    before connecting the next one.
 
 ## Release
 
@@ -48,7 +48,7 @@ Before a release, change the version in `PDM_Drivers/app_desc.h`:
 
 The build also writes `Debug/Can_PDM.bin`: this is the file to send with
 BusWrench. The firmware is linked for `0x08020000` and carries an identity card
-(version, node, build date) at `0x08020200`, read by the bootloader and by
+(version, build date) at `0x08020200`, read by the bootloader and by
 BusWrench.
 
 ## Firmware structure
@@ -72,7 +72,10 @@ flowchart TB
 
 | File | Role |
 |------|------|
-| `pdm_config.c/.h` | Board identity (`PDM_ID`), thresholds, limits of every output |
+| `pdm_config.c/.h` | Board description: pins, ADC channels, PROFET devices |
+| `pdm_params.c/.h` | Every parameter, factory values and range checks |
+| `params_access.c/.h` | Parameter read / write / save / factory reset from BusWrench, output command, FRAM erase |
+| `params_store.c/.h`, `fram.c/.h` | Two copies in the FRAM with CRC32 |
 | `profet.c/.h` | Output switching, current measurement, faults |
 | `can_manager.c/.h` | CAN filters, receive, telemetry frames |
 | `can_node.c/.h` | BusWrench protocol: scan, heartbeat, details, reboot, identify, update, rollback |

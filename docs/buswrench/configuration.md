@@ -1,6 +1,8 @@
 # Configuration
 
-The Configuration page works on the gauge selected in the Devices page. It has
+The Configuration page works on the board selected in the Devices page and
+changes with the board: a CAN_PDM gets its own page, described in
+[CAN_PDM › Configuration](../can-pdm/configuration.md). For a gauge it has
 five tabs:
 
 | Tab | What it sets |

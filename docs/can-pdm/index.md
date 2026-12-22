@@ -11,20 +11,23 @@ with nine protected electronic outputs, switched from a Blink Marine CAN
 keypad. Every output measures its own current, so the board always knows what
 each load is doing and reports it on the bus.
 
-Two identical boards run on the car, one at the front and one at the rear.
-`PDM_ID` gives each one its own identity (CAN address, IDs of the frames,
-key-to-output map), so both live on the same bus.
+Two identical boards run on the car, one at the front and one at the rear,
+with **the same firmware**. Everything that makes them different (node, IDs of
+the frames, names, limits and keys of the outputs) is a parameter stored in
+the FRAM of the board and set from [BusWrench](configuration.md).
+
+![CAN_PDM V1, 3D view](images/3d_pcb_iso.png)
 
 <div class="grid" markdown>
-![PCB top](../images/can-pdm/pcb_top.png){ width="330" }
-![PCB bottom](../images/can-pdm/pcb_bottom.png){ width="330" }
+![In its enclosure](images/3d_enclosure_closed.png)
+![Cover removed, with the bus bar](images/3d_enclosure_open.png)
 </div>
 
-!!! info "New in 1.1.0"
-    A **CAN bootloader**: the firmware is now updated from
-    [BusWrench](../buswrench/index.md) over the bus, with a backup copy of the
-    previous firmware and rollback. No more BOOT0 button and USB cable. See
-    [Update over CAN](update.md).
+!!! info "Coming in 1.2.0"
+    **Fully configurable from BusWrench**: one firmware for both boards,
+    parameters in FRAM (two copies with CRC), outputs, protection, keypad,
+    node and CAN speed set from the PC, outputs switched from BusWrench for
+    testing. See [Configuration](configuration.md).
 
 ## Features
 
@@ -39,6 +42,8 @@ key-to-output map), so both live on the same bus.
   feedback on every key
 - **One bicolour LED per output** on the board, with blink codes for the faults
 - [Telemetry on CAN](can.md) every 100 ms, DBC files for SavvyCAN
+- [Configuration from BusWrench](configuration.md): every limit, name, key,
+  threshold, the node and the CAN speed, saved in FRAM
 - [Firmware update over CAN](update.md) with BusWrench, backup and rollback
 - **Watchdog** on every critical task
 
@@ -62,16 +67,17 @@ answers by updating the key LED on the keypad and the output LED on the board.
 
 ## Status
 
-Version 1 is tested on the race car with two boards. The CAN bootloader works
-on the bench (update and rollback from BusWrench). Next steps:
+Version 1 is tested on the race car with two boards. The CAN bootloader and
+the configuration from BusWrench work on the bench. Next steps:
 
 - [x] V1 hardware on the car, front and rear
 - [x] Protection, load shedding, keypad, CAN telemetry
 - [x] Watchdog and CAN bootloader, update and rollback from BusWrench
-- [ ] One firmware for both boards: node and parameters stored in the FRAM
-- [ ] Configuration from [BusWrench](../buswrench/index.md): outputs, limits,
-      keypad (its own page), CAN speed
-- [ ] Configurable outputs, with blinking done by the firmware (hazard lights)
+- [x] One firmware for both boards: node and parameters stored in the FRAM
+- [x] Configuration from [BusWrench](configuration.md): outputs, limits,
+      keypad, node and CAN speed; outputs switched from the PC
+- [ ] Output modes: automatic retry, momentary key, blinking done by the
+      firmware (hazard lights)
 - [ ] Digital and analog inputs (0-5 V sensors)
 
 ## Source

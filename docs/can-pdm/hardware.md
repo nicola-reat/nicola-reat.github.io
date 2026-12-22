@@ -9,7 +9,7 @@
 | CAN | TJA1051 transceiver, 120 Ω termination on the board, TX and RX LEDs |
 | Temperature | MCP9808 on I²C |
 | Status LEDs | 9 bicolour LEDs (green / red) on a PCAL6524 I/O expander (I²C) |
-| Memory | FRAM FM24CL16B, 2 KB on I²C (not used by the firmware yet) |
+| Memory | FRAM FM24CL16B, 2 KB on I²C: the parameters, two copies with CRC32 |
 | Power | 12 V from the car; 3.3 V from a TPS7A21-Q1 LDO, 5 V from an LMR51606 buck |
 | Programming | SWD (ST-Link) for the bootloader; then CAN. USB DFU still on the board |
 | Extra I/O | 4 digital and 4 analog inputs (not used by the firmware yet) |
@@ -46,14 +46,30 @@ The high-current paths were checked with a DC-drop simulation in Altium before
 the boards were made.
 
 <div class="grid" markdown>
-![Top layer](../images/can-pdm/thermal_top.png)
-![Inner layer](../images/can-pdm/thermal_in.png)
-![Bottom layer](../images/can-pdm/thermal_bottom.png)
+![Top layer](images/thermal_top.png)
+![Inner layer](images/thermal_in.png)
+![Bottom layer](images/thermal_bottom.png)
+</div>
+
+## 3D views and copper layers
+
+<div class="grid" markdown>
+![Top view](images/3d_pcb_top.png)
+![Rear view, connector side](images/3d_pcb_rear.png)
+![Top copper](images/pcb_top.png)
+![Bottom copper, seen from below](images/pcb_bottom.png)
 </div>
 
 ## Enclosure
 
-![Cover](../images/can-pdm/cover.png){ width="480" }
+<div class="grid" markdown>
+![Exploded view: base, board, bus bar, cover](images/3d_enclosure_exploded.png)
+![Closed](images/3d_enclosure_closed.png)
+</div>
+
+The board sits on the base; a copper bus bar joins the two power
+inputs (MP1, MP2) above the board, and the cover leaves the connector, the
+output LEDs and the input LEDs visible.
 
 Case, cover and bus bar are in
 [`3D/`](https://github.com/nicola-reat/CAN_PDM/tree/main/3D) (STEP and STL);

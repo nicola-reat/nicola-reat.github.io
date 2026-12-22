@@ -4,8 +4,10 @@
 |:-----:|:-----:|:------:|:----------:|:-----:|
 | **250 kbit/s** | 100 ms | 8 bytes | little endian | A · V · °C |
 
-The speed is fixed in the firmware today; it will be set from BusWrench
-(125, 250, 500, 1000 kbit/s, default 500) once the parameters are in the FRAM.
+Speed (125, 250, 500, 1000 kbit/s), cycle (20 to 1000 ms), node, first
+telemetry ID and keypad address are parameters, set from the
+[configuration page](configuration.md). The tables below use the values of the
+car. A new board starts as node `0x30`, telemetry from `0x300`, 250 kbit/s.
 
 | Node | Address | BusWrench node |
 |------|:-------:|:--------------:|
@@ -26,7 +28,6 @@ The same number is used for the keypad frames and for the
 | [Outputs, state and current](#outputs-state-and-current) H / M / L1-L2 / L3-L4 | TX | `0x310`-`0x313` | `0x410`-`0x413` |
 | [Key press](#key-press) | RX | `0x18EFFF21` | `0x18EFFF21` |
 | [Keypad LED and brightness](#key-led) | TX | `0x18EF2130` | `0x18EF2131` |
-| Output command (bench test only, to be removed) | RX | `0x200` | `0x200` |
 | [BusWrench protocol](../protocol/commands.md) | RX / TX | `0x630`, `0x6B0`, `0x730` | `0x631`, `0x6B1`, `0x731` |
 
 16-bit values are sent LSB first: `value = LSB + MSB × 256`, then
@@ -42,7 +43,7 @@ DBC files for SavvyCAN, one per board:
 
 ## PDM status
 
-`0x300` / `0x400`
+`0x300` / `0x400` (first telemetry ID + `0x00`)
 
 | Byte | Field | Conversion |
 |:----:|-------|------------|
@@ -114,7 +115,7 @@ The PDM acts on the press: fault → reset and on; no fault → toggle.
 
 ### Key LED
 
-`0x18EF2130` (PDM_1) / `0x18EF2131` (PDM_2)
+`0x18EF2130` (PDM_1) / `0x18EF2131` (PDM_2): `0x18EF` + keypad address + node of the PDM.
 
 | Byte 0 | Byte 1 | Byte 2 | Byte 3 | Byte 4 | Byte 5 | Byte 6-7 |
 |:------:|:------:|:------:|:------:|:------:|:------:|:--------:|

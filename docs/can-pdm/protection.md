@@ -10,7 +10,8 @@ The current of every output is checked every 10 ms, only while the output is on.
 | **Short circuit** | 2 | Current above the short-circuit threshold for 50 ms | Output off, fault **latched** |
 | **Open load** | 3 | Current below the open-load threshold for 200 ms, checked from 500 ms after switch-on | Only reported: the output stays on, the fault clears by itself |
 
-**Reset of a latched fault**: press the key of the output. The fault is cleared
+**Reset of a latched fault**: press the key of the output, or click its state
+in the [BusWrench configuration page](configuration.md). The fault is cleared
 and the output is switched on again; if the cause is still there, it trips
 again and stays off until the next press.
 
@@ -29,6 +30,9 @@ off by priority: low first, then medium, high only at the critical level.
 | Medium | > 95 °C | < 11.2 V | Medium and low | 90 °C / 11.8 V |
 | Critical | > 100 °C | < 9.5 V | **All outputs** | 95 °C / 10.5 V |
 
+- All the thresholds, and the fault times (50 ms, 200 ms, 500 ms above), are
+  factory values: they are set on the *Protection* tab of the
+  [configuration page](configuration.md).
 - Every level has its own recovery threshold (hysteresis), so the outputs do
   not switch on and off around a limit.
 - Outputs come back on **by themselves** when the board recovers, if they are

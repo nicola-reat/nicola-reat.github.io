@@ -27,8 +27,7 @@ BusWrench updates both boards in the same way.
 - **Power lost during the copy**: every slot ends with a trailer (size and
   CRC32), written after the data; at start-up a broken firmware is repaired
   from the new or the backup copy.
-- **Wrong file**: a file without the PDM identity card, or built for the other
-  PDM, is refused.
+- **Wrong file**: a file without the CAN_PDM identity card is refused.
 - **The new firmware keeps crashing**: after 3 watchdog resets in a row it is
   not started again; the board waits on the bus in the bootloader.
 
@@ -46,8 +45,12 @@ puts the firmware of the backup slot back.
 | BACKUP: previous firmware | `0x08060000` | 7 | 128 KB |
 
 The last 16 bytes of the RAM (`0x2001FFF0`) are left out of both programs:
-the firmware leaves a note there before the reset ("update", "rollback") and
-the bootloader counts the watchdog resets.
+the firmware leaves a note there before the reset ("update", "rollback"), and
+writes its node and its CAN speed, because the bootloader cannot read the
+FRAM. After **Enter bootloader** or a crash the bootloader answers with the
+same node at the same speed. At power on the note is cleared: a board without
+a valid firmware uses 250 kbit/s. The bootloader also counts the watchdog
+resets here.
 
 ## Heartbeat
 

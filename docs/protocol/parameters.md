@@ -10,6 +10,11 @@ The Configuration page uses `PARAM_READ`, `PARAM_WRITE`, `PARAM_SAVE` and
   node ID is not changed.
 - The parameter commands are refused with `BUSY` while an update is running.
 
+The table below is for the CAN_GAUGE. `0x04` NODE_ID and `0x0A` CAN_BITRATE
+are common to every board; the CAN_PDM numbers its own parameters from `0x50`
+(the CAN_PDM saves in FRAM, not NVS): see
+[CAN_PDM › Configuration](../can-pdm/configuration.md#parameter-list).
+
 | Param | Name | Index | Value |
 |-------|------|-------|-------|
 | `0x01` | FILTER_MS | | filter time, 50..10000 ms |

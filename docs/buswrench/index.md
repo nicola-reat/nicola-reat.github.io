@@ -27,6 +27,10 @@ you change every setting without recompiling.
 - **Actions** on a board: reboot, identify (the board blinks its display to
   recognize it among several ones) and rollback to the firmware stored in
   the other partition.
+- **Configuration page for the CAN_PDM**, opened automatically when the
+  selected board is a PDM: outputs (limits, priority, key, live current and
+  an ON / OFF button), protection thresholds, CAN (node, speed, telemetry),
+  keypad. See [CAN_PDM › Configuration](../can-pdm/configuration.md).
 - **Configuration page** for the gauge boards, with five tabs:
   - *Sensor*: calibration table (2 to 16 points, voltage to value) with a
     curve graph where the points can be dragged, live value and voltage,
@@ -67,9 +71,8 @@ you change every setting without recompiling.
 | Board | Update over CAN | Details and actions | Configuration |
 |-------|-----------------|---------------------|---------------|
 | [CAN_GAUGE](../can-gauge/index.md) | working | working | working |
-| [CAN_PDM](../can-pdm/index.md) | working (bench) | working | in progress |
+| [CAN_PDM](../can-pdm/index.md) | working (bench) | working, with FRAM state and erase | working (bench) |
 
 ## Planned
 
-- Configuration of the CAN_PDM.
 - Support for cheap slcan USB-CAN adapters (CANable and clones).
