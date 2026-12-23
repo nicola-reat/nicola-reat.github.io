@@ -90,6 +90,7 @@ nav:
       - Keypad and LEDs: can-pdm/keypad.md
       - CAN messages: can-pdm/can.md
       - Configuration: can-pdm/configuration.md
+      - USB adapter: can-pdm/usb.md
       - Firmware:
           - Build and first flash: can-pdm/build.md
           - Update over CAN: can-pdm/update.md
@@ -101,6 +102,7 @@ nav:
       - Configuration: buswrench/configuration.md
       - Settings: buswrench/settings.md
       - Build from source: buswrench/build.md
+      - Changelog: buswrench/changelog.md
   - Protocol:
       - protocol/index.md
       - Commands and replies: protocol/commands.md

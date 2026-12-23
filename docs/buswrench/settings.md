@@ -12,3 +12,4 @@
 - **Custom icons**: press **Open icon folder** and copy your SVG/PNG files
   there; they appear in the icon picker by themselves.
 - **Language**: English or Italian, applied at once.
+- At the bottom of the page: the version of BusWrench and of Qt.

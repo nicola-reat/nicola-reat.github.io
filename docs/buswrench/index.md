@@ -81,5 +81,7 @@ USB port of a CAN_PDM: see [USB-CAN adapters](../getting-started/adapters.md).
 ## Planned
 
 - Keypad page: the settings of the Blink Marine keypad, shared by both PDMs.
-- CAN_PDM output modes (blinking, momentary key, retry) on the configuration
-  page, together with the firmware.
+- CAN_PDM 1.2.0: inputs and output modes (blinking, momentary key, retry) on
+  the configuration page, together with the firmware.
+
+See the [changelog](changelog.md).

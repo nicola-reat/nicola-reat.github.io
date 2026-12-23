@@ -54,7 +54,7 @@ it with a ring of 36 segments and sends it on the bus.
 </div>
 
 <div class="nr-card" markdown>
-<div class="nr-card-top"><span class="nr-pdm">PDM</span><div><h3>CAN_PDM</h3><span class="nr-chip dev">V1 · ON THE CAR</span></div></div>
+<div class="nr-card-top"><span class="nr-pdm">PDM</span><div><h3>CAN_PDM</h3><span class="nr-chip ok">v1.1.0 · STABLE</span></div></div>
 
 Power distribution module on STM32F446: replaces fuses and relays with
 protected, smart outputs controlled over CAN and from a keypad.
@@ -63,18 +63,20 @@ protected, smart outputs controlled over CAN and from a keypad.
 - Overcurrent, temperature, short circuit
 - Blink Marine keypad, one LED per output
 - One firmware, every setting from BusWrench
+- Update over CAN, USB-CAN adapter on board
 
-<div class="nr-links"><a href="can-pdm/">Docs</a><a href="https://github.com/nicola-reat/CAN_PDM">GitHub</a></div>
+<div class="nr-links"><a href="can-pdm/">Docs</a><a href="https://github.com/nicola-reat/CAN_PDM">GitHub</a><a href="https://github.com/nicola-reat/CAN_PDM/releases">Releases</a></div>
 </div>
 
 <div class="nr-card" markdown>
-<div class="nr-card-top"><img src="images/buswrench-icon.svg" alt=""><div><h3>BusWrench</h3><span class="nr-chip ok">v1.0.0 · STABLE</span></div></div>
+<div class="nr-card-top"><img src="images/buswrench-icon.svg" alt=""><div><h3>BusWrench</h3><span class="nr-chip ok">v1.1.0 · STABLE</span></div></div>
 
 Windows app that finds the boards on the bus, updates their firmware and
 configures every setting, with live values and previews.
 
 - Bus scan, details, reboot, identify
 - Input tab with the live bytes of any frame
+- PEAK PCAN-USB or slcan adapters (CANable, WeAct, CAN_PDM)
 - English / Italian
 
 <div class="nr-links"><a href="buswrench/">Docs</a><a href="https://github.com/nicola-reat/BusWrench">GitHub</a><a href="https://github.com/nicola-reat/BusWrench/releases">Download</a></div>
