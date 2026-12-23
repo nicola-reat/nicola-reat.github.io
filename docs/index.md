@@ -15,7 +15,7 @@ board talks on the same CAN bus, is configured from a PC and gets new firmware
 over CAN: no cables, no recompiling.
 
 [Get started :material-arrow-right:](getting-started/index.md){ .md-button .md-button--primary }
-[Download BusWrench](https://github.com/nicola-reat/BusWrench/releases){ .md-button }
+[Download BusWrench](https://github.com/nicola-reat/BusWrench/releases/latest){ .md-button }
 </div>
 <div class="nr-hero-img">
 <img src="images/gauge55.png" alt="CAN_GAUGE, fuel level 55 %">
@@ -65,7 +65,7 @@ protected, smart outputs controlled over CAN and from a keypad.
 - One firmware, every setting from BusWrench
 - Update over CAN, USB-CAN adapter on board
 
-<div class="nr-links"><a href="can-pdm/">Docs</a><a href="https://github.com/nicola-reat/CAN_PDM">GitHub</a><a href="https://github.com/nicola-reat/CAN_PDM/releases">Releases</a></div>
+<div class="nr-links"><a href="can-pdm/">Docs</a><a href="https://github.com/nicola-reat/CAN_PDM">GitHub</a><a href="https://github.com/nicola-reat/CAN_PDM/releases/latest">Release 1.1.0</a></div>
 </div>
 
 <div class="nr-card" markdown>
@@ -79,7 +79,7 @@ configures every setting, with live values and previews.
 - PEAK PCAN-USB or slcan adapters (CANable, WeAct, CAN_PDM)
 - English / Italian
 
-<div class="nr-links"><a href="buswrench/">Docs</a><a href="https://github.com/nicola-reat/BusWrench">GitHub</a><a href="https://github.com/nicola-reat/BusWrench/releases">Download</a></div>
+<div class="nr-links"><a href="buswrench/">Docs</a><a href="https://github.com/nicola-reat/BusWrench">GitHub</a><a href="https://github.com/nicola-reat/BusWrench/releases/latest">Download 1.1.0</a></div>
 </div>
 
 </div>

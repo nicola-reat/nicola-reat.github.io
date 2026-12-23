@@ -15,9 +15,10 @@ Steps:
    MinGW kit.
 2. Build and run. After every build `windeployqt` copies the Qt files next to
    the exe, so it also starts outside Qt Creator.
-3. To make a release, build the **`release_zip`** target in Release: it
-   creates `release/BusWrench-x.y.z-win64.zip` in the build folder, with
-   everything needed.
+3. To make a release, build the **`release_zip`** target in Release (it is
+   not built by a normal build: in Qt Creator **Ctrl+K**, `cm release_zip`).
+   It creates `BusWrench-x.y.z-win64.zip` in the build folder (and the same
+   files, not compressed, in `release/`), with everything needed.
    The version is `BUSWRENCH_VERSION` in `SW/BusWrench/CMakeLists.txt`.
 
 The UI was designed in Qt Design Studio (`*.ui.qml` files); the logic is in

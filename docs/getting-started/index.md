@@ -25,7 +25,7 @@ the same few frames can be found, updated and configured by BusWrench.
 
 1. With a PCAN-USB install the PEAK driver (CANable, WeAct and CAN_PDM need
    none), and
-   [download BusWrench](https://github.com/nicola-reat/BusWrench/releases).
+   [download BusWrench](https://github.com/nicola-reat/BusWrench/releases/latest).
 2. Wire the board: 12 V, GND, CAN H, CAN L.
 3. Connect the adapter to the bus and start BusWrench: the status box in the
    sidebar turns green.

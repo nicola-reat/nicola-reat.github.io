@@ -29,4 +29,4 @@ First release: PCAN-USB, bus scan, firmware update of the ESP32-S3 boards
 (CAN_GAUGE) with rollback, Details page, gauge configuration with the Input
 tab, English and Italian, Windows zip.
 
-Download: [releases](https://github.com/nicola-reat/BusWrench/releases).
+Download: [latest release](https://github.com/nicola-reat/BusWrench/releases/latest) · [all versions](https://github.com/nicola-reat/BusWrench/releases).

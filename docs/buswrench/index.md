@@ -7,7 +7,7 @@ USB-CAN adapter. It finds the boards on the bus, updates their firmware
 entirely over CAN (no USB cable, no programmer), shows their details and lets
 you change every setting without recompiling.
 
-[Download :material-download:](https://github.com/nicola-reat/BusWrench/releases){ .md-button .md-button--primary }
+[Download :material-download:](https://github.com/nicola-reat/BusWrench/releases/latest){ .md-button .md-button--primary }
 [Source on GitHub](https://github.com/nicola-reat/BusWrench){ .md-button }
 
 ## Features
