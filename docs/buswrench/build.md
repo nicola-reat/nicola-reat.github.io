@@ -3,10 +3,10 @@
 Requirements:
 
 - Windows 10/11
-- PEAK PCAN-USB adapter and the
-  [PEAK driver](https://www.peak-system.com/) (PCAN-Basic)
-- Qt 6.12 with MinGW, including **Qt Serial Bus**, Qt Quick, Qt Shader Tools
-  and Qt Linguist (translations)
+- A USB-CAN adapter ([adapters](../getting-started/adapters.md)); for the
+  PCAN-USB the [PEAK driver](https://www.peak-system.com/) (PCAN-Basic)
+- Qt 6.12 with MinGW, including **Qt Serial Bus**, **Qt Serial Port**,
+  Qt Quick, Qt Shader Tools and Qt Linguist (translations)
 - CMake and Qt Creator
 
 Steps:
@@ -31,7 +31,9 @@ Assets/                        Logo of the README
 SW/BusWrench/
 ├── CMakeLists.txt             main project: version, translations, windeployqt, release_zip
 ├── App/                       C++ backend
-│   ├── canbackend.cpp         PCAN-USB, protocol, parameters, bus monitor
+│   ├── canbackend.cpp         adapters, protocol, parameters, bus monitor
+│   ├── slcandevice.cpp        slcan adapters (CANable, WeAct, CAN_PDM on USB)
+│   ├── pdmconfig.cpp          configuration of the CAN_PDM
 │   ├── updatemanager.cpp      firmware update
 │   ├── devicemodel.cpp        list of the boards found
 │   ├── nodeconfig.cpp         known nodes (name and icon)

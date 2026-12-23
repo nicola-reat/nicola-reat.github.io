@@ -73,6 +73,13 @@ you change every setting without recompiling.
 | [CAN_GAUGE](../can-gauge/index.md) | working | working | working |
 | [CAN_PDM](../can-pdm/index.md) | working (bench) | working, with FRAM state and erase | working (bench) |
 
+## Adapters
+
+PEAK PCAN-USB, the cheap slcan adapters (CANable, WeAct USB2CANFD) and the
+USB port of a CAN_PDM: see [USB-CAN adapters](../getting-started/adapters.md).
+
 ## Planned
 
-- Support for cheap slcan USB-CAN adapters (CANable and clones).
+- Keypad page: the settings of the Blink Marine keypad, shared by both PDMs.
+- CAN_PDM output modes (blinking, momentary key, retry) on the configuration
+  page, together with the firmware.
